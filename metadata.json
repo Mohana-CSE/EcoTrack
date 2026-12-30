@@ -1,0 +1,6 @@
+{
+  "name": "EcoTrack",
+  "description": "Smart Campus Sustainability & Participation Tracker with verified EcoPoints, team squads, faculty approvals, live leaderboards, and a Gemini sustainability assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

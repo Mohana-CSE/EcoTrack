@@ -1,0 +1,71 @@
+Build a complete, responsive, and fully functional web application called EcoTrack – Smart Campus Sustainability & Participation Tracker, using the uploaded Google Stitch designs as the primary UI reference.
+The uploaded Stitch files contain the visual design of the application. Carefully analyse the provided layouts, components, colours, typography, images, icons, and styling. Recreate the website while preserving the original design as closely as possible.
+Design requirements:
+
+
+Maintain the EcoTrack nature-inspired green theme.
+
+Use forest green, emerald green, mint green, and soft white.
+
+Preserve the original Stitch layouts and visual identity.
+
+Include smooth animations, interactive hover effects, animated statistics, and page transitions.
+
+Use modern typography, attractive cards, elegant charts, and responsive layouts.
+
+Make the website look like a premium sustainability technology platform.
+Implement these seven screens:
+
+
+Landing Page – Hero section, project introduction, features, how it works, and Get Started.
+
+Login & Registration – Secure student authentication and account registration.
+
+Main Dashboard – Campus sustainability overview and statistics.
+
+Student Dashboard – Personal participation, EcoPoints, badges, and progress.
+
+Team & Individual Activities – Browse activities, join individually or as a team, create teams, and submit participation evidence.
+
+Challenges & AI Assistant – Daily and weekly sustainability challenges and Gemini-powered AI sustainability recommendations.
+
+Leaderboards – Individual, team, and department rankings with EcoPoints.
+Technical requirements:
+
+
+React.js with Vite for the frontend.
+
+Node.js and Express.js for the backend.
+
+MongoDB with Mongoose for data storage.
+
+JWT authentication and role-based access.
+
+Google Gemini API for the AI assistant.
+
+REST API integration between frontend and backend.
+Important functionality:
+
+
+Students can register and participate in sustainability activities.
+
+Students can create or join teams.
+
+Students can submit participation descriptions and photo evidence.
+
+Faculty can approve or reject submissions.
+
+EcoPoints are awarded only after successful verification.
+
+Leaderboards update using actual approved participation records.
+
+Dashboard statistics and environmental impact are dynamically calculated from database records.
+
+Challenges and AI recommendations are interactive.
+Development instructions:
+First, inspect the uploaded Stitch design files and implement all seven screens while maintaining their original visual appearance.
+Next, implement functional navigation, forms, buttons, tabs, and interactions.
+Then develop the backend, database models, authentication, APIs, and business logic.
+Finally, connect the frontend to the backend and test the complete application workflow.
+Do not replace the uploaded Stitch design with a generic template. Do not create a static prototype with non-functional buttons. Preserve the original EcoTrack design and turn it into a complete, working full-stack application.
+ You can hotlink images from the html

@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack — Challenges &amp; AI Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5e71e3f05108f3a5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest': '#123D2B',
+        'emerald': '#20865A',
+        'fresh-mint': '#B8E6C8',
+        'light-lime': '#D8EDB8',
+        'off-white': '#F3F8F1',
+        'dark-charcoal': '#24352B',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#006B45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20865A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#123D2B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8E6C8',
+        'light-on-secondary-container': '#123D2B',
+        'light-tertiary': '#2B6942',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8EDB8',
+        'light-on-tertiary-container': '#123D2B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-info': '#006398',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#CCE5FF',
+        'light-on-info-container': '#001D31',
+        'light-background': '#F3F8F1',
+        'light-on-background': '#24352B',
+        'light-surface': '#F3F8F1',
+        'light-surface-dim': '#DFECE0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF5EB',
+        'light-surface-container': '#E4EFE2',
+        'light-surface-container-high': '#DAE7D8',
+        'light-surface-container-highest': '#D0E0CE',
+        'light-on-surface': '#24352B',
+        'light-surface-variant': '#DAE6DB',
+        'light-on-surface-variant': '#3E4942',
+        'light-outline': '#6E7A71',
+        'light-outline-variant': '#BEC9BF',
+        'light-inverse-surface': '#123D2B',
+        'light-inverse-on-surface': '#F3F8F1',
+        'light-inverse-primary': '#B8E6C8',
+        'dark-primary': '#7BD9A6',
+        'dark-on-primary': '#003822',
+        'dark-primary-container': '#20865A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B8E6C8',
+        'dark-on-secondary': '#0B3726',
+        'dark-secondary-container': '#1B4834',
+        'dark-on-secondary-container': '#D8EDB8',
+        'dark-tertiary': '#94D5A5',
+        'dark-on-tertiary': '#00391C',
+        'dark-tertiary-container': '#2B6942',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-info': '#93CCFF',
+        'dark-on-info': '#003351',
+        'dark-info-container': '#004B73',
+        'dark-on-info-container': '#CCE5FF',
+        'dark-background': '#0B1B13',
+        'dark-on-background': '#E2F0E5',
+        'dark-surface': '#0B1B13',
+        'dark-surface-dim': '#07140D',
+        'dark-surface-bright': '#1D3327',
+        'dark-surface-container-lowest': '#06110B',
+        'dark-surface-container-low': '#10241A',
+        'dark-surface-container': '#152C21',
+        'dark-surface-container-high': '#1D3629',
+        'dark-surface-container-highest': '#264233',
+        'dark-on-surface': '#E2F0E5',
+        'dark-surface-variant': '#2C3E34',
+        'dark-on-surface-variant': '#B8C9BE',
+        'dark-outline': '#7D9185',
+        'dark-outline-variant': '#2C3E34',
+        'dark-inverse-surface': '#F3F8F1',
+        'dark-inverse-on-surface': '#123D2B',
+        'dark-inverse-primary': '#006B45',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes dotPulse { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+    .dot-1 { animation: dotPulse 1.2s infinite 0s; }
+    .dot-2 { animation: dotPulse 1.2s infinite 0.2s; }
+    .dot-3 { animation: dotPulse 1.2s infinite 0.4s; }
+    @media (prefers-reduced-motion: reduce) { .dot-1, .dot-2, .dot-3 { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Sidebar (Verbatim Shell) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-[260px] lg:shrink-0 min-h-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg justify-between">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-deep-forest text-fresh-mint">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-forest dark:text-dark-on-surface">EcoTrack</span>
+        </a>
+
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-1.5">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span data-design-text-token="label-lg">My Impact</span>
+          </a>
+          <a href="../activities-teams/ActivitiesAndTeams.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span data-design-text-token="label-lg">Activities &amp; Teams</span>
+          </a>
+          <a href="../challenges-ai/ChallengesAndAI.html" aria-current="page" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+            <span data-design-text-token="label-lg">Challenges &amp; AI</span>
+          </a>
+          <a href="../leaderboards/Leaderboards.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+            <span data-design-text-token="label-lg">Leaderboards</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOePVHamVZkuDcUvdgYuVHb0hptObkEMi2XWxct-fPXOtYHBPtt8lmcTecQwRHg5vm_hPCyliLb6CfcpMG9rwfvSmD8wZtsGp_rx8fJWiHOKHwr06quOQzVsjoy8SjvWuKMUGHWlzSv_TFQMzpUiW3uVEEaFXLvTvqeUWqDehxNgLPcacaiSTz-ljInjP4Jw5LbAwmPwYU00kFWgN-DjaMO2-M6ZdrePvOHOFfPzMD4woqGdU" alt="Maya Lin" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="827ce1fc8ee92f3a===../../images/avatar_maya.jpg">
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Maya Lin</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2,840 EcoPoints</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md sm:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="mobile-menu-btn" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          </button>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-forest dark:text-dark-on-surface">Challenges &amp; EcoAI Assistant</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Complete daily streaks or ask EcoAI for campus sustainability advice</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="theme-toggle" aria-label="Toggle dark mode" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </button>
+          <a href="../activities-teams/ActivitiesAndTeams.html" class="hidden sm:inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-emerald transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+            <span data-design-text-token="label-md">Browse Activities</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md sm:p-gutter-xl max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left Column: Daily & Weekly Challenges -->
+        <section class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-forest dark:text-dark-on-surface">Daily &amp; Weekly Challenges</h2>
+
+          <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-deep-forest font-label text-label-sm">Daily • Completed</span>
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">+50 pts</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-forest dark:text-dark-on-surface">Bring a Reusable Water Bottle</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Refill at any Hydration Station • Verified today at 9:14 AM</p>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest overflow-hidden mt-1">
+              <div class="h-full rounded-full bg-emerald" style="width: 100%"></div>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-deep-forest font-label text-label-sm">Weekly • 3 / 5 days</span>
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">+200 pts</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-forest dark:text-dark-on-surface">Plant-Forward Campus Lunches</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ends Sunday 11:59 PM • 2 meals remaining</p>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest overflow-hidden mt-1">
+              <div class="h-full rounded-full bg-emerald" style="width: 60%"></div>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Weekly • 1 / 4 labs</span>
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">+180 pts</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-forest dark:text-dark-on-surface">Unplug Idle Lab Workstations</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ends Friday 6:00 PM • Engineering &amp; Science Halls</p>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest overflow-hidden mt-1">
+              <div class="h-full rounded-full bg-emerald" style="width: 25%"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Column: EcoAI Assistant Chat -->
+        <section class="lg:col-span-6 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col overflow-hidden">
+          <div class="bg-deep-forest text-pure-white p-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-fresh-mint text-deep-forest inline-flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+              </span>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-pure-white">EcoAI Campus Assistant</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-fresh-mint">Online • Sustainability &amp; Recycling Advisor</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="p-gutter-md flex flex-col gap-gutter-md min-h-[340px] max-h-[420px] overflow-y-auto bg-light-surface-container-low/50 dark:bg-dark-surface-container-low">
+            <div class="self-start max-w-[85%] rounded-lg rounded-tl-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3.5">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                Hi Maya! You are 160 points away from Gold Canopy tier. Ask me about campus composting rules, energy-saving tips, or the fastest challenges to finish this week.
+              </p>
+            </div>
+
+            <div class="self-end max-w-[85%] rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary p-3.5">
+              <p data-design-text-token="body-md" class="font-body text-body-md">
+                Where can I drop off e-waste near Engineering Hall?
+              </p>
+            </div>
+
+            <div class="self-start max-w-[85%] rounded-lg rounded-tl-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3.5">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                There is a certified e-waste kiosk on the 1st floor of Engineering Hall next to Room 104. Scanning the drop-off QR code earns +75 EcoPoints.
+              </p>
+            </div>
+
+            <!-- Typing indicator -->
+            <div id="typing-indicator" hidden class="self-start rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-4 py-3 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald dot-1"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald dot-2"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald dot-3"></span>
+            </div>
+          </div>
+
+          <!-- Suggested Prompts -->
+          <div class="px-gutter-md py-2.5 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap gap-2">
+            <button type="button" class="suggest-btn px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-deep-forest dark:text-dark-on-surface font-label text-label-sm hover:bg-fresh-mint transition-colors duration-state-change">Fastest 160 pts this week?</button>
+            <button type="button" class="suggest-btn px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-deep-forest dark:text-dark-on-surface font-label text-label-sm hover:bg-fresh-mint transition-colors duration-state-change">Dorm compost rules</button>
+          </div>
+
+          <!-- Input Area -->
+          <form id="chat-form" class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+            <input id="chat-input" type="text" placeholder="Ask EcoAI about campus sustainability..." aria-label="Message EcoAI" class="flex-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary hover:bg-emerald transition-colors duration-state-change shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const s = document.getElementById('app-sidebar');
+      s.classList.toggle('hidden'); s.classList.toggle('fixed'); s.classList.toggle('inset-y-0'); s.classList.toggle('left-0'); s.classList.toggle('z-50'); s.classList.toggle('flex'); s.classList.toggle('flex-col'); s.classList.toggle('w-[260px]');
+    });
+
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+    const typing = document.getElementById('typing-indicator');
+
+    function sendUserMessage(text) {
+      if (!text.trim()) return;
+      const userBubble = document.createElement('div');
+      userBubble.className = 'self-end max-w-[85%] rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary p-3.5';
+      userBubble.innerHTML = `<p class="font-body text-body-md"></p>`;
+      userBubble.querySelector('p').textContent = text;
+      chatMessages.insertBefore(userBubble, typing);
+      chatInput.value = '';
+      typing.hidden = false;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      setTimeout(() => {
+        typing.hidden = true;
+        const aiBubble = document.createElement('div');
+        aiBubble.className = 'self-start max-w-[85%] rounded-lg rounded-tl-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3.5';
+        aiBubble.innerHTML = `<p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Great question! Completing your remaining 2 Plant-Forward Lunches (+200 pts) will push you past 3,000 EcoPoints before Sunday.</p>`;
+        chatMessages.insertBefore(aiBubble, typing);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 650);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendUserMessage(chatInput.value);
+    });
+    document.querySelectorAll('.suggest-btn').forEach(btn => {
+      btn.addEventListener('click', () => sendUserMessage(btn.textContent));
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Marker document granting faculty/admin verification privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Private user account profile containing PII (email). Restricted to owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "yearLevel": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["student", "faculty"] },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "department", "yearLevel", "role", "teamId", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII campus display profile used for leaderboards, teams, and participation stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "yearLevel": { "type": "string", "maxLength": 40 },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "teamName": { "type": "string", "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "ecoPoints": { "type": "number" },
+        "completedCount": { "type": "number" },
+        "co2OffsetKg": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "department", "yearLevel", "teamId", "teamName", "avatarUrl", "ecoPoints", "completedCount", "co2OffsetKg", "streakDays", "isPublic", "createdAt", "updatedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Campus sustainability squad with 6-character join code.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "code": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9\\-]+$" },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberCount": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "goalPoints": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "department", "description", "creatorId", "memberCount", "totalPoints", "goalPoints", "isPublic", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Membership document linking a student to a sustainability team.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teamId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "department": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["captain", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "teamId", "displayName", "department", "role", "joinedAt"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Open campus sustainability activity.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "type": { "type": "string", "enum": ["individual", "team"] },
+        "category": { "type": "string", "maxLength": 50 },
+        "points": { "type": "number" },
+        "co2Kg": { "type": "number" },
+        "endsLabel": { "type": "string", "maxLength": 60 },
+        "location": { "type": "string", "maxLength": 100 },
+        "participantCount": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "type", "category", "points", "co2Kg", "endsLabel", "location", "participantCount", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Daily or weekly campus sustainability challenge.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "cadence": { "type": "string", "enum": ["daily", "weekly"] },
+        "targetCount": { "type": "number" },
+        "points": { "type": "number" },
+        "co2Kg": { "type": "number" },
+        "endsLabel": { "type": "string", "maxLength": 80 },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "cadence", "targetCount", "points", "co2Kg", "endsLabel", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Student participation evidence awaiting faculty verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "teamName": { "type": "string", "maxLength": 80 },
+        "activityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "activityTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sourceType": { "type": "string", "enum": ["activity", "challenge"] },
+        "points": { "type": "number" },
+        "co2Kg": { "type": "number" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "evidenceUrl": { "type": "string", "maxLength": 500 },
+        "evidenceNote": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "department", "teamId", "teamName", "activityId", "activityTitle", "sourceType", "points", "co2Kg", "description", "evidenceUrl", "evidenceNote", "status", "reviewedBy", "reviewNote", "createdAt", "updatedAt"]
+    },
+    "ChallengeProgress": {
+      "title": "ChallengeProgress",
+      "description": "Per-student progress tracker for daily and weekly challenges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeTitle": { "type": "string", "maxLength": 120 },
+        "currentCount": { "type": "number" },
+        "targetCount": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "challengeId", "challengeTitle", "currentCount", "targetCount", "completed", "updatedAt"]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Sentinel document recording one-time campus catalog initialization.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Faculty/admin privilege markers."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profiles with PII."
+    },
+    "/publicProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public campus leaderboard profiles without PII."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Campus sustainability teams."
+    },
+    "/teams/{teamId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Members subcollection for each sustainability team."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "Open sustainability activities catalog."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/Challenge" },
+      "description": "Daily and weekly sustainability challenges."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Participation evidence submissions reviewed by faculty."
+    },
+    "/challengeProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/ChallengeProgress" },
+      "description": "Student progress records on challenges."
+    },
+    "/seedMeta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "One-time initialization sentinel."
+    }
+  }
+}

@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Eye-Catching Eco Palette: Vivid Emerald-Jade + Deep Midnight Teal + Sunburst Amber + Electric Sky */
+  --color-deep-forest: #0B2545;
+  --color-emerald: #059669;
+  --color-fresh-mint: #A7F3D0;
+  --color-light-lime: #FBBF24;
+  --color-off-white: #F4F7FB;
+  --color-dark-charcoal: #132238;
+  --color-pure-white: #FFFFFF;
+
+  --color-solar: #D97706;
+  --color-solar-soft: #FEF3C7;
+  --color-solar-ink: #78350F;
+  --color-coral: #F97316;
+
+  --color-light-primary: #047857;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #059669;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #0B2545;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #CCFBF1;
+  --color-light-on-secondary-container: #064E3B;
+  --color-light-tertiary: #D97706;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FEF3C7;
+  --color-light-on-tertiary-container: #78350F;
+
+  --color-light-error: #DC2626;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEE2E2;
+  --color-light-on-error-container: #7F1D1D;
+  --color-light-warning: #EA580C;
+  --color-light-on-warning: #FFFFFF;
+  --color-light-warning-container: #FFEDD5;
+  --color-light-on-warning-container: #7C2D12;
+  --color-light-info: #0284C7;
+  --color-light-on-info: #FFFFFF;
+  --color-light-info-container: #E0F2FE;
+  --color-light-on-info-container: #075985;
+
+  --color-light-background: #F4F7FB;
+  --color-light-on-background: #132238;
+  --color-light-surface: #F4F7FB;
+  --color-light-surface-dim: #E2EAF2;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #EDF4F7;
+  --color-light-surface-container: #E3EFF3;
+  --color-light-surface-container-high: #D6E7EE;
+  --color-light-surface-container-highest: #C7DCE6;
+  --color-light-on-surface: #132238;
+  --color-light-surface-variant: #D8E6EE;
+  --color-light-on-surface-variant: #3D5268;
+  --color-light-outline: #647B93;
+  --color-light-outline-variant: #C2D3E0;
+
+  --color-dark-primary: #34D399;
+  --color-dark-on-primary: #022C22;
+  --color-dark-primary-container: #059669;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #6EE7B7;
+  --color-dark-on-secondary: #062C22;
+  --color-dark-secondary-container: #064E3B;
+  --color-dark-on-secondary-container: #A7F3D0;
+  --color-dark-tertiary: #FBBF24;
+  --color-dark-on-tertiary: #422006;
+  --color-dark-tertiary-container: #78350F;
+  --color-dark-on-tertiary-container: #FEF3C7;
+
+  --color-dark-error: #FCA5A5;
+  --color-dark-on-error: #450A0A;
+  --color-dark-error-container: #7F1D1D;
+  --color-dark-on-error-container: #FEE2E2;
+  --color-dark-warning: #FDBA74;
+  --color-dark-on-warning: #431407;
+  --color-dark-warning-container: #7C2D12;
+  --color-dark-on-warning-container: #FFEDD5;
+  --color-dark-info: #38BDF8;
+  --color-dark-on-info: #082F49;
+  --color-dark-info-container: #075985;
+  --color-dark-on-info-container: #E0F2FE;
+
+  --color-dark-background: #08111D;
+  --color-dark-on-background: #EBF2F8;
+  --color-dark-surface: #08111D;
+  --color-dark-surface-dim: #050B14;
+  --color-dark-surface-bright: #1B2D45;
+  --color-dark-surface-container-lowest: #060D17;
+  --color-dark-surface-container-low: #0D192A;
+  --color-dark-surface-container: #122136;
+  --color-dark-surface-container-high: #1A2D47;
+  --color-dark-surface-container-highest: #233A5A;
+  --color-dark-on-surface: #EBF2F8;
+  --color-dark-surface-variant: #253B57;
+  --color-dark-on-surface-variant: #A8BDD1;
+  --color-dark-outline: #6B86A3;
+  --color-dark-outline-variant: #233852;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Manrope", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Manrope", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius-default: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+@keyframes leafFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-16px) rotate(8deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes leafFloatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(-6deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px) rotate(6deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.animate-leaf {
+  animation: leafFloat 6s ease-in-out infinite;
+}
+
+.animate-leaf-slow {
+  animation: leafFloatSlow 8.5s ease-in-out infinite;
+}
+
+.stagger-in {
+  animation: fadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.typing-dot-1 {
+  animation: dotBounce 1.2s infinite 0s;
+}
+.typing-dot-2 {
+  animation: dotBounce 1.2s infinite 0.2s;
+}
+.typing-dot-3 {
+  animation: dotBounce 1.2s infinite 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-leaf,
+  .animate-leaf-slow,
+  .stagger-in,
+  .typing-dot-1,
+  .typing-dot-2,
+  .typing-dot-3 {
+    animation: none !important;
+  }
+}
